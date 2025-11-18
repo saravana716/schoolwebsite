@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Allow read access to admin collection for login
+    match /admin/{document=**} {
+      allow read: if true;
+      allow write: if false; // Prevent writes for security
+    }
+    
+    // Allow read/write access to gallery collection
+    match /gallery/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Allow read access to homePage collection (for video and other homepage content)
+    match /homePage/{document=**} {
+      allow read: if true;
+      allow write: if false; // Prevent writes for security
+    }
+    
+    // Allow create access to contactForms collection (public contact form submissions)
+    match /contactForms/{document} {
+      allow create: if true; // Allow anyone to create contact forms
+      allow read: if false; // Only allow reads from authenticated users (adjust as needed)
+      allow update: if false; // Prevent updates
+      allow delete: if false; // Prevent deletes
+    }
+    
+    // Allow create access to admissionForms collection (public admission applications)
+    match /admissionForms/{document} {
+      allow create: if true; // Allow anyone to create admission applications
+      allow read: if false; // Only allow reads from authenticated users (adjust as needed)
+      allow update: if false; // Prevent updates
+      allow delete: if false; // Prevent deletes
+    }
+    
+    // Allow create access to jobApplications collection (public job applications)
+    match /jobApplications/{document} {
+      allow create: if true; // Allow anyone to create job applications
+      allow read: if false; // Only allow reads from authenticated users (adjust as needed)
+      allow update: if false; // Prevent updates
+      allow delete: if false; // Prevent deletes
+    }
+    
+    // Default: deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow read/write access to gallery collection
+    match /gallery/{allPaths=**} {
+      allow read, write: if true;
+    }
+    
+    // Allow write access to resumes folder (for job applications)
+    match /resumes/{allPaths=**} {
+      allow write: if request.resource.size < 5 * 1024 * 1024 // Max 5MB
+                    && request.resource.contentType == 'application/pdf'; // PDF only
+      allow read: if true; // Allow read to get download URLs after upload
+    }
+  }
+}
+
